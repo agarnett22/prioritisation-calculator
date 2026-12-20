@@ -91,3 +91,14 @@ th {
 tbody tr:first-child {
   background: #1e293b;
 }
+.delete-button {
+  width: auto;
+  margin: 0;
+  padding: 8px 12px;
+  background: #fda4af;
+  white-space: nowrap;
+}
+
+.delete-button:hover {
+  background: #fecdd3;
+}
