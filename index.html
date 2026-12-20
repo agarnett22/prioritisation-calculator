@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prioritisation Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h1>Prioritisation Calculator</h1>
+  <p>Compare opportunities using RICE scoring.</p>
+
+  <form id="opportunity-form">
+    <p>
+      <label for="name">Opportunity name</label><br>
+      <input id="name" type="text" required>
+    </p>
+
+    <p>
+      <label for="reach">Reach — customers per quarter</label><br>
+      <input id="reach" type="number" min="1" step="1" required>
+    </p>
+
+    <p>
+      <label for="impact">Impact per customer</label><br>
+      <select id="impact">
+        <option value="0.25">Minimal — 0.25</option>
+        <option value="0.5">Low — 0.5</option>
+        <option value="1" selected>Medium — 1</option>
+        <option value="2">High — 2</option>
+        <option value="3">Massive — 3</option>
+      </select>
+    </p>
+
+    <p>
+      <label for="confidence">Confidence</label><br>
+      <select id="confidence">
+        <option value="0.5">Low — 50%</option>
+        <option value="0.8" selected>Medium — 80%</option>
+        <option value="1">High — 100%</option>
+      </select>
+    </p>
+
+    <p>
+      <label for="effort">Effort — person-months</label><br>
+      <input id="effort" type="number" min="0.1" step="0.1" required>
+    </p>
+
+    <button type="submit">Add opportunity</button>
+  </form>
+
+  <h2>Ranked opportunities</h2>
+  <p>RICE score = (Reach × Impact × Confidence) ÷ Effort</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Opportunity</th>
+        <th scope="col">RICE score</th>
+      </tr>
+    </thead>
+    <tbody id="results"></tbody>
+  </table>
+  <script src="app.js"></script>
+</body>
+</html>
