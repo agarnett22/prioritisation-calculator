@@ -1,7 +1,27 @@
 const form = document.querySelector('#opportunity-form');
 const results = document.querySelector('#results');
 
-const opportunities = [];
+const storageKey = 'rice-opportunities';
+
+let opportunities = [];
+
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey) ?? '[]');
+
+  if (Array.isArray(saved)) {
+    opportunities = saved.filter((item) =>
+      item &&
+      typeof item.name === 'string' &&
+      Number.isFinite(item.score) &&
+      item.score >= 0
+    );
+  }
+} catch {
+  opportunities = [];
+}
+
+opportunities.sort((a, b) => b.score - a.score);
+renderResults();
 
 form.addEventListener('submit', (event) => {
   event.preventDefault();
@@ -22,8 +42,14 @@ form.addEventListener('submit', (event) => {
   opportunities.push({ name, score });
   opportunities.sort((a, b) => b.score - a.score);
 
-  renderResults();
-  form.reset();
+try {
+  localStorage.setItem(storageKey, JSON.stringify(opportunities));
+} catch {
+  alert('Your browser could not save this list. Keep this tab open to retain it.');
+}
+
+renderResults();
+form.reset();
   document.querySelector('#name').focus();
 });
 
