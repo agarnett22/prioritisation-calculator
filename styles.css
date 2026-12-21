@@ -102,3 +102,68 @@ tbody tr:first-child {
 .delete-button:hover {
   background: #fecdd3;
 }
+[hidden] {
+  display: none !important;
+}
+
+body {
+  max-width: 1200px;
+}
+
+details {
+  padding: 20px;
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+details li + li {
+  margin-top: 12px;
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+table {
+  min-width: 850px;
+}
+
+caption {
+  padding: 12px 0;
+  text-align: left;
+  color: #94a3b8;
+}
+
+.actions-cell {
+  min-width: 160px;
+}
+
+.edit-button {
+  width: auto;
+  margin: 0 8px 8px 0;
+  padding: 8px 12px;
+}
+
+#cancel-edit {
+  background: #cbd5e1;
+}
+
+#cancel-edit:hover {
+  background: #e2e8f0;
+}
+
+#empty-state {
+  padding: 24px;
+  border: 1px dashed #64748b;
+  border-radius: 12px;
+}
+
+#status-message {
+  overflow-wrap: anywhere;
+}

@@ -10,7 +10,38 @@
   <h1>Prioritisation Calculator</h1>
   <p>Compare opportunities using RICE scoring.</p>
 
+  <details>
+    <summary>How should I score opportunities?</summary>
+    <ul>
+      <li>
+        <strong>Reach:</strong> Estimate how many customers will benefit
+        in one quarter. Use the same time period for every opportunity.
+      </li>
+      <li>
+        <strong>Impact:</strong> Estimate the benefit per customer:
+        minimal (0.25), low (0.5), medium (1), high (2), or massive (3).
+        Agree what these mean for your product before scoring.
+      </li>
+      <li>
+        <strong>Confidence:</strong> Choose 50% for assumptions with limited
+        evidence, 80% for reasonable supporting evidence, or 100% for
+        strong evidence. These are scoring weights, not guarantees.
+      </li>
+      <li>
+        <strong>Effort:</strong> Estimate total person-months across everyone
+        involved. Two people working for half a month each equals one
+        person-month.
+      </li>
+    </ul>
+    <p>
+      RICE supports a decision. Consider dependencies, strategic commitments
+      and regulatory requirements alongside the score.
+    </p>
+  </details>
+
   <form id="opportunity-form">
+    <h2 id="form-title">Add an opportunity</h2>
+
     <p>
       <label for="name">Opportunity name</label><br>
       <input id="name" type="text" required>
@@ -23,7 +54,7 @@
 
     <p>
       <label for="impact">Impact per customer</label><br>
-      <select id="impact">
+      <select id="impact" required>
         <option value="0.25">Minimal — 0.25</option>
         <option value="0.5">Low — 0.5</option>
         <option value="1" selected>Medium — 1</option>
@@ -34,7 +65,7 @@
 
     <p>
       <label for="confidence">Confidence</label><br>
-      <select id="confidence">
+      <select id="confidence" required>
         <option value="0.5">Low — 50%</option>
         <option value="0.8" selected>Medium — 80%</option>
         <option value="1">High — 100%</option>
@@ -46,22 +77,38 @@
       <input id="effort" type="number" min="0.1" step="0.1" required>
     </p>
 
-    <button type="submit">Add opportunity</button>
+    <button id="submit-button" type="submit">Add opportunity</button>
+    <button id="cancel-edit" type="button" hidden>Cancel editing</button>
   </form>
+
+  <p id="status-message" role="status"></p>
 
   <h2>Ranked opportunities</h2>
   <p>RICE score = (Reach × Impact × Confidence) ÷ Effort</p>
 
-  <table>
-    <thead>
-      <tr>
-        <th scope="col">Opportunity</th>
-        <th scope="col">RICE score</th>
-        <th scope="col">Actions</th>
-      </tr>
-    </thead>
-    <tbody id="results"></tbody>
-  </table>
+  <p id="empty-state">
+    No opportunities yet. Add your first opportunity using the form above
+    to start comparing priorities.
+  </p>
+
+  <div class="table-container">
+    <table id="opportunities-table" hidden>
+      <caption>Opportunities ranked by RICE score, highest first</caption>
+      <thead>
+        <tr>
+          <th scope="col">Opportunity</th>
+          <th scope="col">Reach</th>
+          <th scope="col">Impact</th>
+          <th scope="col">Confidence</th>
+          <th scope="col">Effort</th>
+          <th scope="col">RICE score</th>
+          <th scope="col">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="results"></tbody>
+    </table>
+  </div>
+
   <script src="app.js"></script>
 </body>
 </html>
